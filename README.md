@@ -1,38 +1,138 @@
-# math-prep-hub
-Tutoring hub for math lessons, student progress, exam prep, study files, and AI-powered study support.
+# Math Hub (math-prep-hub)
 
-A web application built to organize online math tutoring sessions, track student progress across school levels and national exams, manage weekly curriculum coverage, and share study resources—designed to grow into an AI-assisted study and messaging workspace.
+Aplicație web pentru meditații de matematică: ore live direct în aplicație, resurse organizate, teste cronometrate, progresul fiecărui elev și un asistent AI care răspunde pe baza materialelor profesorului.
 
-## Why This Project Exists
+Pregătire pentru gimnaziu, liceu, **Evaluarea Națională** și **Bacalaureat**.
 
-Tutoring sessions, exam prep notes, curriculum pacing, and study materials often end up scattered across chats, spreadsheets, and folders. **Math Prep Hub** brings the tutor and student workflow into one structured place so every session builds intentionally toward exam readiness.
+## Ce face aplicația
 
-## Core Features (MVP)
+- **Două roluri:** profesorul organizează și modifică totul; elevii doar văd și folosesc.
+- **Ore live în aplicație:** profesorul pornește ora, elevii intră cu un clic. Fără linkuri Google Meet.
+- **Resurse:** fișe, formule și teste, organizate pe clase și capitole, mereu la îndemână.
+- **Progres:** fiecare elev vede cât din materie a parcurs și cât mai are.
+- **Teste cronometrate:** profesorul le creează, le corectează și încarcă punctajul.
+- **Asistent AI:** elevul pune o întrebare, primește explicația, un exemplu de aplicare și află în ce material se găsește informația.
 
-- **Tutor & Student Views:** Dedicated access and views for the tutor and each student to track what has been covered and what comes next.
-- **Online Session Launch (Google Meet):** Quick access to Google Meet links for starting and joining online lessons directly from the app.
-- **Progress Tracking:** Per-student tracking across middle school, high school, the 8th-grade national exam (*Evaluarea Națională*), and the Baccalaureate (*Bacalaureat* across tracks), including topic mastery and test/exam practice history.
-- **Weekly Curriculum Structure:** A structured weekly plan so the tutor can see which lessons should be covered each week and stay on track with the syllabus (for instance, moving cleanly from plane geometry to solid geometry).
-- **Study Materials Hub:** Upload and organize worksheets, formula sheets, and practice exam sets that students can open and use easily.
+## Etape
 
-## Planned Next Phases
+| Etapă | Ce conține | Stare |
+| --- | --- | --- |
+| 1 | Fundația: design, login, roluri profesor/elev, panouri | ✅ gata |
+| 2 | Resurse (încărcare, organizare, formule matematice) | în curând |
+| 3 | Progres pe capitole + lista de elevi | în curând |
+| 4 | Teste cronometrate și punctaje | în curând |
+| 5 | Ore video live în aplicație | în curând |
+| 6 | Asistent AI peste materiale | în curând |
 
-1. **AI Q&A Over Uploaded Materials:** Allow students to ask questions grounded in study files and notes uploaded by the tutor, with clear explanations and examples.
-2. **Direct In-App Messaging:** Enable students to send questions and updates directly inside the platform between sessions.
-3. **Smarter Practice & Insights:** Generate targeted practice problems and progress summaries based on recurring mistakes.
+## Tehnologii
 
-## Tech Stack (Initial Setup)
+- **Next.js + TypeScript** (aplicația web)
+- **Tailwind CSS** (design)
+- **Supabase** (conturi, bază de date, fișiere)
+- **Vercel** (publicare online, mai târziu)
 
-- **Language:** Python
-- **Web Interface:** Streamlit (rapid interactive UI and deployment)
-- **Version Control:** Git & GitHub
+---
 
-## Local Setup
+## Cum pornești aplicația pe calculator (Windows)
 
-```bash
-git clone [https://github.com/mariasarosi8-wq/math-prep-hub.git](https://github.com/mariasarosi8-wq/math-prep-hub.git)
+### Pasul 1. Instalează programele necesare (o singură dată)
+
+1. **Node.js:** intră pe [nodejs.org](https://nodejs.org), descarcă varianta **LTS** și instalează (Next, Next, Finish).
+2. **Git:** intră pe [git-scm.com/download/win](https://git-scm.com/download/win), descarcă și instalează cu setările implicite.
+3. (Opțional, recomandat) **Visual Studio Code:** [code.visualstudio.com](https://code.visualstudio.com), ca să vezi fișierele proiectului.
+
+### Pasul 2. Descarcă proiectul
+
+1. Apasă tasta **Windows**, scrie `PowerShell` și deschide-l.
+2. Copiază pe rând comenzile de mai jos (clic dreapta lipește textul) și apasă **Enter** după fiecare:
+
+```powershell
+cd $HOME\Documents
+git clone https://github.com/mariasarosi/math-prep-hub.git
 cd math-prep-hub
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
+npm install
+```
+
+`npm install` durează un minut sau două. E normal să apară mult text.
+
+### Pasul 3. Pornește aplicația
+
+```powershell
+npm run dev
+```
+
+Deschide în browser adresa **http://localhost:3000**. Gata!
+
+Pentru a opri aplicația, întoarce-te în PowerShell și apasă **Ctrl + C**.
+
+Data viitoare îți trebuie doar:
+
+```powershell
+cd $HOME\Documents\math-prep-hub
+npm run dev
+```
+
+### Mod demo
+
+Până legi Supabase (pasul următor), pe pagina de login apare **Mod demo**: alegi „Profesor” sau „Elev” și vezi cum arată aplicația pentru fiecare. Nu se salvează nimic.
+
+---
+
+## Legarea conturilor reale (Supabase)
+
+Fă asta când vrei ca elevii să își facă cont.
+
+1. Creează un cont gratuit pe [supabase.com](https://supabase.com) și apasă **New project**. Alege un nume (de exemplu `math-hub`), o parolă pentru baza de date și regiunea **Central EU (Frankfurt)**.
+2. În proiect, mergi la **SQL Editor → New query**. Deschide fișierul [`supabase/migrations/0001_profiles.sql`](supabase/migrations/0001_profiles.sql), copiază tot conținutul, lipește-l acolo și apasă **Run**.
+3. Mergi la **Project Settings → API Keys**. Ai nevoie de:
+   - **Project URL** (arată ca `https://xxxx.supabase.co`, îl găsești și în **Data API**)
+   - **Publishable key** (începe cu `sb_publishable_`; dacă vezi doar cheia **anon**, o poți folosi pe aceea)
+4. În folderul proiectului, fă o copie a fișierului `.env.example` și numește-o `.env.local`. Deschide-o (de exemplu cu VS Code sau Notepad) și pune valorile tale:
+
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+   ```
+
+   Fișierul `.env.local` rămâne doar pe calculatorul tău și nu se urcă pe GitHub.
+5. Oprește aplicația (**Ctrl + C**) și pornește-o din nou cu `npm run dev`.
+
+### Cum devii profesor
+
+Orice cont nou este automat **elev** (ca nimeni să nu își poată da singur drepturi de profesor).
+
+1. Creează-ți cont în aplicație pe pagina **Creează cont** și confirmă emailul.
+2. În Supabase, mergi la **SQL Editor → New query**, scrie (cu emailul tău) și apasă **Run**:
+
+   ```sql
+   update public.profiles set role = 'profesor' where email = 'emailul-tau@exemplu.ro';
+   ```
+
+3. Ieși din cont și intră din nou. Acum vezi panoul de profesor și pagina **Elevi**.
+
+---
+
+## Structura proiectului (pentru curioși)
+
+```
+src/
+  app/
+    page.tsx            → pagina de prezentare
+    (auth)/login        → intrare în cont
+    (auth)/inregistrare → cont nou de elev
+    panou/              → panoul după login (acasă, ora live, resurse, teste, progres, asistent AI, elevi)
+    auth/actions.ts     → logare, înregistrare, ieșire, mod demo
+  components/           → bucăți de design refolosite (logo, meniu, carduri)
+  lib/auth.ts           → cine e logat și ce rol are
+  lib/supabase/         → legătura cu Supabase
+  proxy.ts              → trimite la login pe cine nu e logat
+supabase/migrations/    → structura bazei de date (SQL)
+```
+
+## Comenzi utile
+
+| Comandă | Ce face |
+| --- | --- |
+| `npm run dev` | pornește aplicația pe http://localhost:3000 |
+| `npm run build` | verifică dacă aplicația se construiește fără erori |
+| `npm run lint` | verifică codul |
