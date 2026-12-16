@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-fraunces);
+
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-ink: #1e1b4b;
+}
+
+body {
+  background: #f8f7ff;
+  color: #1f2937;
+}
+
+/* Fundal decorativ cu „hârtie de matematică” */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(99 102 241 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(99 102 241 / 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
